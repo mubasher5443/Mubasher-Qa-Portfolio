@@ -1,0 +1,97 @@
+/* ============================================================
+   responsive.css — breakpoints: 1024 / 768 / 480
+   ============================================================ */
+
+/* ---------- Tablet / small laptop ---------- */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-photo-wrap { order: -1; justify-self: start; }
+  .hero-photo { width: 200px; height: 200px; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .stat-strip { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Mobile nav breakpoint ---------- */
+@media (max-width: 860px) {
+  .hamburger { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0; right: 0;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 1rem;
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+  }
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .nav-links a {
+    width: 100%;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.92rem;
+  }
+  .nav-links li:last-child a { border-bottom: none; }
+  .nav-cta .btn-outline { display: none; }
+}
+
+/* ---------- Tablet portrait / large mobile ---------- */
+@media (max-width: 768px) {
+  :root { --nav-height: 64px; }
+  .section { padding: 3.6rem 0; }
+  .hero { padding: 2.6rem 0 3rem; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .project-grid { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+  .stat-box { padding: 0.8rem 0.5rem; }
+  .stat-box .num { font-size: 1.2rem; }
+  .cta-band { padding: 2rem 1.4rem; }
+  .footer-grid { flex-direction: column; align-items: flex-start; }
+  .timeline-head { flex-direction: column; }
+  .skill-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+
+/* ---------- Small mobile ---------- */
+/* Note: --gutter is clamp(1.25rem, 4vw, 3rem) — its floor is exactly
+   20px at every viewport width, so no override is needed here; this
+   keeps the required 20px left/right spacing consistent down to the
+   smallest phone screens. */
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { justify-content: center; }
+  .hero-meta { flex-direction: column; gap: 0.6rem; }
+  .hero-photo { width: 150px; height: 150px; }
+  .hero-badge { left: -8px; bottom: -14px; font-size: 0.68rem; padding: 0.55em 0.8em; }
+  .stat-strip { grid-template-columns: 1fr; }
+  .skill-grid { grid-template-columns: 1fr 1fr; }
+  .terminal-body { font-size: 0.78rem; padding: 1.1rem 1.1rem 1.3rem; min-height: 220px; }
+  .edu-card { flex-direction: column; }
+  .back-to-top { right: 1rem; bottom: 1rem; width: 42px; height: 42px; }
+  .cta-band .actions { flex-direction: column; }
+  .cta-band .actions .btn { justify-content: center; }
+}
+
+/* ---------- Extra-small phones (≤360px) ---------- */
+@media (max-width: 360px) {
+  .hero h1 { font-size: 1.85rem; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .nav-brand small { display: none; }
+  .terminal-body { font-size: 0.72rem; }
+  .stat-strip { grid-template-columns: 1fr; }
+}
+
+/* prevent any horizontal scroll from long words/tags, at every width */
+html, body { max-width: 100%; overflow-x: hidden; }
+* { min-width: 0; }

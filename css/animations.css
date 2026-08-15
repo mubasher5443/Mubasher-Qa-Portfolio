@@ -1,0 +1,80 @@
+/* ============================================================
+   animations.css — keyframes & motion utilities
+   ============================================================ */
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 6px rgba(200, 241, 105, 0); }
+}
+
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gradientDrift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* page-load entrance for hero content */
+.hero-eyebrow, .hero h1, .hero .role, .hero .lede, .hero-actions, .hero-meta {
+  animation: fadeInUp 0.7s var(--ease) both;
+}
+.hero .role { animation-delay: 0.08s; }
+.hero .lede { animation-delay: 0.16s; }
+.hero-actions { animation-delay: 0.24s; }
+.hero-meta { animation-delay: 0.32s; }
+.hero-photo-wrap { animation: fadeInUp 0.8s var(--ease) 0.18s both; }
+
+.hero-badge { animation: floatSlow 4.5s ease-in-out infinite; }
+.hero-photo { animation: pulseGlow 3.5s ease-in-out infinite; }
+
+/* simple page-load loader */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--bg-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s var(--ease), visibility 0.4s var(--ease);
+}
+.page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-ring {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  animation: spinLoader 0.7s linear infinite;
+}
+
+/* mobile menu items staggered reveal */
+@media (max-width: 860px) {
+  .nav-links.open a {
+    animation: fadeInUp 0.35s var(--ease) both;
+  }
+  .nav-links.open a:nth-child(1) { animation-delay: 0.03s; }
+  .nav-links.open a:nth-child(2) { animation-delay: 0.06s; }
+  .nav-links.open a:nth-child(3) { animation-delay: 0.09s; }
+  .nav-links.open a:nth-child(4) { animation-delay: 0.12s; }
+  .nav-links.open a:nth-child(5) { animation-delay: 0.15s; }
+  .nav-links.open a:nth-child(6) { animation-delay: 0.18s; }
+  .nav-links.open a:nth-child(7) { animation-delay: 0.21s; }
+}
